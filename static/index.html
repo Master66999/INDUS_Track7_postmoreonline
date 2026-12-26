@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="gallery">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KathaCast Lab v2 — Creator Publishing OS · Track 07</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Top OS Masthead -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">K</div>
+      <div class="brand-text">
+        <div class="brand-title-row">
+          <span class="brand-name">KathaCast Lab</span>
+          <span class="track-badge">v2 · OS</span>
+        </div>
+        <span class="brand-sub">Creator Publishing OS · Track 07 · SQLite FTS5</span>
+      </div>
+    </div>
+
+    <div class="topbar-models" aria-label="Token Factory Model Selector">
+      <span class="model-strip-label">TOKEN FACTORY</span>
+      <div id="model-pills" class="model-pills" role="radiogroup" aria-label="Select model"></div>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="open-cmd-btn" class="cmd-trigger" type="button" title="Command Palette & FTS5 Search (Ctrl/⌘+K)">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M21 21l-4.35-4.35"></path>
+        </svg>
+        <span>Search</span>
+        <kbd class="mono">⌘K</kbd>
+      </button>
+
+      <button id="theme-toggle-btn" class="theme-btn" type="button" title="Toggle Gallery White / Midnight Broadcast" aria-label="Toggle theme">
+        <span id="theme-icon">☾</span>
+      </button>
+
+      <button id="voices-open-btn" class="ghost-btn" type="button" title="Manage Brand Voice Profiles">
+        <span>Voices</span>
+        <span id="voices-count-chip" class="count-chip">0</span>
+      </button>
+
+      <div id="health-pill" class="health-pill" title="Sarvam AI Gateway Status">
+        <span class="status-dot" id="health-dot"></span>
+        <span id="health-label" class="mono">Connecting</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Primary 6-Workspace Studio Navigation Strip -->
+  <nav class="workspace-nav" aria-label="Creator Workspaces">
+    <div class="workspace-nav-inner">
+      <button class="ws-tab active" data-view="campaign" type="button">
+        <span class="ws-glyph">§</span>
+        <span>Campaign Studio</span>
+      </button>
+      <button class="ws-tab" data-view="duel" type="button">
+        <span class="ws-glyph">⇄</span>
+        <span>Model Duel Arena</span>
+      </button>
+      <button class="ws-tab" data-view="hooks" type="button">
+        <span class="ws-glyph">◈</span>
+        <span>Prism Hook Lab</span>
+        <span class="ws-badge mono" id="nav-hooks-count">0</span>
+      </button>
+      <button class="ws-tab" data-view="reel" type="button">
+        <span class="ws-glyph">♪</span>
+        <span>Reel &amp; Content Studio</span>
+      </button>
+      <button class="ws-tab" data-view="calendar" type="button">
+        <span class="ws-glyph">▦</span>
+        <span>Content Calendar</span>
+        <span class="ws-badge mono" id="nav-cal-count">0</span>
+      </button>
+      <button class="ws-tab" data-view="analytics" type="button">
+        <span class="ws-glyph">◔</span>
+        <span>Growth Analytics</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="os-shell">
+    <!-- ================================================================
+         WORKSPACE 1: CAMPAIGN STUDIO
+         ================================================================ -->
+    <section id="view-campaign" class="workspace-view active" aria-label="Campaign Studio">
+      <div class="studio-grid">
+        <!-- LEFT RAIL: Build Log Composer + Campaign Vault -->
+        <aside class="rail rail-left">
+          <div class="panel composer-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">01 · BUILD LOG COMPOSER</p>
+                <h1 class="panel-title">Raw Build Log</h1>
+              </div>
+              <span class="shortcut-chip mono" title="Generate shortcut">⌘/Ctrl+↵</span>
+            </div>
+
+            <div class="preset-row">
+              <span class="preset-label">Presets:</span>
+              <button class="preset-chip" data-preset="mandi" type="button">Voice Mandi</button>
+              <button class="preset-chip" data-preset="ocr" type="button">Zero-Lag OCR</button>
+              <button class="preset-chip" data-preset="debugger" type="button">PR Whisperer</button>
+            </div>
+
+            <label class="field-label" for="campaign-title-input">Campaign Title</label>
+            <input
+              id="campaign-title-input"
+              class="text-input"
+              type="text"
+              placeholder="e.g. Day 2: Caching Bulbul v3 in SQLite"
+            />
+
+            <div class="field-label-bar">
+              <label class="field-label" for="build-log-input">What did you ship? Bullets or voice log.</label>
+              <button id="mic-record-btn" class="mic-pill-btn" type="button" title="Record a 30s build log with Saaras v4 (codemix)">
+                <span class="mic-dot"></span>
+                <span id="mic-btn-label">Voice Log</span>
+              </button>
+            </div>
+            <div id="mic-status-bar" class="mic-status-bar hidden">
+              <span id="mic-status-text" class="mono">Listening...</span>
+              <span class="mono tag-type">saaras:v4 · codemix</span>
+            </div>
+
+            <textarea
+              id="build-log-input"
+              class="composer-textarea"
+              rows="7"
+              placeholder="- Built a voice-first helper for local vendors&#10;- Cut latency from 2.8s to 640ms by streaming chunks&#10;- Hit a nasty Hindi/English code-mix bug at 3 AM"
+            ></textarea>
+            <div class="textarea-meta">
+              <span id="log-char-count" class="mono">0 chars</span>
+              <button id="clear-log-btn" class="link-btn" type="button">Clear</button>
+            </div>
+
+            <div class="control-block">
+              <span class="field-label">Editorial Tone</span>
+              <div id="tone-pills" class="tone-pills" role="radiogroup" aria-label="Select editorial tone">
+                <button class="tone-pill active" data-tone="build-in-public" type="button">Build-in-Public</button>
+                <button class="tone-pill" data-tone="witty" type="button">Witty</button>
+                <button class="tone-pill" data-tone="technical" type="button">Technical</button>
+                <button class="tone-pill" data-tone="storyteller" type="button">Storyteller</button>
+              </div>
+            </div>
+
+            <div class="control-row">
+              <div class="field-label-bar">
+                <label class="field-label" for="brand-voice-select">Brand Voice Profile</label>
+                <button id="manage-voices-inline" class="link-btn accent" type="button">+ Manage</button>
+              </div>
+              <select id="brand-voice-select" class="select-input">
+                <option value="">None (Default KathaCast voice)</option>
+              </select>
+            </div>
+
+            <div class="control-row">
+              <label class="field-label" for="audience-input">Audience</label>
+              <input
+                id="audience-input"
+                class="text-input"
+                type="text"
+                value="builders, AI engineers & indie hackers"
+                placeholder="e.g. student founders"
+              />
+            </div>
+
+            <div class="control-row split-row">
+              <div class="control-col">
+                <label class="field-label" for="target-lang-select">Regional Reach</label>
+                <select id="target-lang-select" class="select-input"></select>
+              </div>
+              <div class="control-col toggle-col">
+                <span class="field-label">Metrics</span>
+                <label class="switch">
+                  <input id="include-metrics-toggle" type="checkbox" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <button id="generate-btn" class="btn-primary" type="button">
+              <span class="btn-spinner hidden" id="generate-spinner"></span>
+              <span id="generate-btn-text">Remake Into Posts</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </button>
+            <div id="composer-error" class="inline-alert error hidden" role="alert"></div>
+          </div>
+
+          <!-- Campaign Vault (SQLite) -->
+          <div class="panel vault-list-panel">
+            <div class="panel-header compact">
+              <div>
+                <p class="eyebrow">SQLITE CAMPAIGN VAULT</p>
+                <h2 class="panel-sub-title">Saved Campaigns</h2>
+              </div>
+              <button id="new-campaign-btn" class="link-btn accent" type="button">+ New</button>
+            </div>
+            <div id="campaign-vault-list" class="campaign-vault-list"></div>
+          </div>
+        </aside>
+
+        <!-- CENTER STAGE: Live Multi-Platform Mockup Masonry -->
+        <section class="stage-center">
+          <div class="stage-toolbar">
+            <div class="stage-title-group">
+              <p class="eyebrow">02 · LIVE MOCKUP CANVAS</p>
+              <div class="stage-meta-row">
+                <span id="pack-origin-badge" class="origin-badge sample">SQLITE SEED</span>
+                <select id="campaign-status-select" class="status-select mono" aria-label="Campaign status">
+                  <option value="draft">DRAFT</option>
+                  <option value="scheduled">SCHEDULED</option>
+                  <option value="published">PUBLISHED</option>
+                </select>
+                <span id="used-model-badge" class="mono meta-pill">model: sarvam-105b-conversations</span>
+                <span id="latency-badge" class="mono meta-pill hidden">0 ms</span>
+              </div>
+            </div>
+
+            <div class="stage-actions">
+              <button id="export-md-btn" class="btn-secondary" type="button" title="Export full publish pack as Markdown">
+                ↓ .md
+              </button>
+              <button id="lint-campaign-btn" class="btn-secondary" type="button" title="Run Pre-Flight Linter & Readiness Diagnostics">
+                ✓ Pre-Flight
+              </button>
+              <button id="auto-schedule-btn" class="btn-secondary" type="button" title="Auto-schedule 4-day launch cadence to Calendar">
+                ⚡ Auto-Schedule
+              </button>
+              <button id="export-deck-btn" class="btn-secondary" type="button" title="Download visual 1080×1350 IG Carousel HTML Deck">
+                ↓ Deck
+              </button>
+              <button id="export-json-btn" class="btn-secondary" type="button" title="Export full publish pack as JSON">
+                ↓ .json
+              </button>
+              <button id="save-campaign-btn" class="btn-secondary" type="button">
+                Save
+              </button>
+              <button id="copy-all-btn" class="btn-secondary" type="button">
+                Copy All
+              </button>
+            </div>
+          </div>
+
+          <div id="fallback-banner" class="fallback-banner hidden" role="status">
+            <span class="amber-tag mono">FALLBACK</span>
+            <span id="fallback-banner-text"></span>
+          </div>
+
+          <div id="preflight-panel" class="preflight-panel hidden" aria-live="polite">
+            <div class="preflight-head">
+              <div class="preflight-title-row">
+                <span id="preflight-grade-badge" class="preflight-grade mono">A</span>
+                <div>
+                  <strong id="preflight-summary">Pre-Flight Readiness</strong>
+                  <div id="preflight-platform-pills" class="preflight-platform-pills"></div>
+                </div>
+              </div>
+              <button id="preflight-close-btn" class="icon-btn" type="button" title="Hide Pre-Flight">✕</button>
+            </div>
+            <div id="preflight-checks" class="preflight-checks"></div>
+          </div>
+
+          <!-- Masonry Grid -->
+          <div class="mockup-masonry">
+            <!-- Card 1: X / Twitter Thread -->
+            <article class="mockup-card card-x" data-platform-key="x_thread">
+              <header class="card-head">
+                <div class="platform-tag">
+                  <span class="platform-icon x-icon">𝕏</span>
+                  <div>
+                    <h2 class="card-title">X / Twitter Thread</h2>
+                    <span id="x-meta" class="mono card-sub">5 tweets · thread ready</span>
+                  </div>
+                </div>
+                <div class="card-tools">
+                  <button class="icon-btn" data-action="score-x" title="Send Tweet #1 to Prism Hook Lab" type="button">Score Hook</button>
+                  <button class="icon-btn" data-action="regen" data-target="x_thread" title="Regenerate X Thread" type="button">↻</button>
+                  <button class="icon-btn" data-action="copy" data-target="x_thread" title="Copy X Thread" type="button">Copy</button>
+                </div>
+              </header>
+              <div id="x-thread-body" class="x-thread-list"></div>
+            </article>
+
+            <!-- Card 2: LinkedIn Post -->
+            <article class="mockup-card card-linkedin" data-platform-key="linkedin_post">
+              <header class="card-head">
+                <div class="platform-tag">
+                  <span class="platform-icon li-icon">in</span>
+                  <div>
+                    <h2 class="card-title">LinkedIn Post</h2>
+                    <span id="li-char-count" class="mono card-sub">0 / 3000 chars</span>
+                  </div>
+                </div>
+                <div class="card-tools">
+                  <button class="icon-btn" data-action="score-li" title="Send opening line to Prism Hook Lab" type="button">Score Hook</button>
+                  <button class="icon-btn" data-action="regen" data-target="linkedin_post" title="Regenerate LinkedIn Post" type="button">↻</button>
+                  <button class="icon-btn" data-action="copy" data-target="linkedin_post" title="Copy LinkedIn Post" type="button">Copy</button>
+                </div>
+              </header>
+              <div class="li-surface">
+                <div class="li-profile">
+                  <div class="avatar avatar-li">YO</div>
+                  <div>
+                    <div class="profile-name">You · Hackathon Builder</div>
+                    <div class="profile-role">Shipping with Sarvam AI · Just now · 🌐</div>
+                  </div>
+                </div>
+                <div id="linkedin-body" class="li-copy"></div>
+                <div class="li-reactions">
+                  <span class="reaction-dots" aria-hidden="true">
+                    <span class="rd rd-blue">👍</span>
+                    <span class="rd rd-coral">❤️</span>
+                    <span class="rd rd-amber">💡</span>
+                  </span>
+                  <span class="reaction-text">Ready for builder engagement</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3: Instagram Carousel Slides -->
+            <article class="mockup-card card-ig" data-platform-key="carousel_slides">
+              <header class="card-head">
+                <div class="platform-tag">
+                  <span class="platform-icon ig-icon">IG</span>
+                  <div>
+                    <h2 class="card-title">Instagram Carousel</h2>
+                    <span id="ig-meta" class="mono card-sub">Slide 1 of 5</span>
+                  </div>
+                </div>
+                <div class="card-tools">
+                  <button class="icon-btn" data-action="regen" data-target="carousel_slides" title="Regenerate Carousel" type="button">↻</button>
+                  <button class="icon-btn" data-action="copy" data-target="carousel_slides" title="Copy All Slides" type="button">Copy</button>
+                </div>
+              </header>
+
+              <div class="ig-stage">
+                <div id="ig-slide-viewport" class="ig-slide theme-0" tabindex="0" aria-label="Carousel slide preview">
+                  <div class="ig-slide-top">
+                    <span class="ig-handle mono">@kathacast.builder</span>
+                    <span id="ig-slide-badge" class="ig-slide-num mono">01 / 05</span>
+                  </div>
+                  <div class="ig-slide-content">
+                    <h3 id="ig-slide-heading" class="ig-heading"></h3>
+                    <p id="ig-slide-body" class="ig-body"></p>
+                  </div>
+                  <div class="ig-slide-foot">
+                    <span class="mono ig-swipe-hint">SWIPE →</span>
+                    <span class="ig-brand-mark">KathaCast</span>
+                  </div>
+                </div>
+
+                <div class="ig-controls">
+                  <button id="ig-prev-btn" class="circle-nav" type="button" aria-label="Previous slide">←</button>
+                  <div id="ig-dots" class="ig-dots"></div>
+                  <button id="ig-next-btn" class="circle-nav" type="button" aria-label="Next slide">→</button>
+                </div>
+
+                <div id="ig-thumb-strip" class="ig-thumb-strip"></div>
+              </div>
+            </article>
+
+            <!-- Card 4: DEV.to Mini-Post -->
+            <article class="mockup-card card-devto" data-platform-key="devto_draft">
+              <header class="card-head">
+                <div class="platform-tag">
+                  <span class="platform-icon dev-icon">DEV</span>
+                  <div>
+                    <h2 class="card-title">DEV.to Mini-Post</h2>
+                    <span id="devto-read-time" class="mono card-sub">2 min read</span>
+                  </div>
+                </div>
+                <div class="card-tools">
+                  <button id="devto-mode-toggle" class="icon-btn" type="button" title="Toggle Rendered vs Markdown">MD</button>
+                  <button class="icon-btn" data-action="regen" data-target="devto_draft" title="Regenerate DEV.to Draft" type="button">↻</button>
+                  <button class="icon-btn" data-action="copy" data-target="devto_draft" title="Copy Markdown" type="button">Copy</button>
+                </div>
+              </header>
+
+              <div class="devto-surface">
+                <div class="devto-accent-bar"></div>
+                <div class="devto-content">
+                  <div class="devto-author-row">
+                    <div class="avatar avatar-dev">KB</div>
+                    <div>
+                      <div class="profile-name">KathaCast Builder</div>
+                      <div class="profile-role">Posted for #sarvamhackathon</div>
+                    </div>
+                  </div>
+                  <h3 id="devto-title" class="devto-title"></h3>
+                  <div id="devto-tags" class="devto-tags"></div>
+                  <div id="devto-rendered" class="devto-body"></div>
+                  <pre id="devto-raw" class="devto-raw mono hidden"></pre>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         WORKSPACE 2: MODEL DUEL ARENA
+         ================================================================ -->
+    <section id="view-duel" class="workspace-view" aria-label="Model Duel Arena">
+      <div class="ws-container">
+        <div class="ws-hero-row">
+          <div>
+            <p class="eyebrow">02 · TOKEN FACTORY A/B ARENA</p>
+            <h2 class="ws-title">Model Duel Arena</h2>
+            <p class="ws-desc">Pit any two Sarvam Token Factory models head-to-head on the same build-log prompt. Compare voice, sharpness, and real latency side-by-side.</p>
+          </div>
+          <span class="model-chip bulbul mono">chat.completions_v2</span>
+        </div>
+
+        <div class="panel duel-composer">
+          <div class="duel-selectors">
+            <div class="control-col">
+              <label class="field-label" for="duel-model-a">Corner A (Indigo)</label>
+              <select id="duel-model-a" class="select-input mono"></select>
+            </div>
+            <div class="vs-badge mono">VS</div>
+            <div class="control-col">
+              <label class="field-label" for="duel-model-b">Corner B (Coral)</label>
+              <select id="duel-model-b" class="select-input mono"></select>
+            </div>
+            <div class="control-col">
+              <label class="field-label" for="duel-platform">Platform</label>
+              <select id="duel-platform" class="select-input">
+                <option value="x">X / Twitter</option>
+                <option value="linkedin">LinkedIn</option>
+                <option value="instagram">Instagram Hook</option>
+                <option value="devto">DEV.to Intro</option>
+                <option value="reel">Reel Opener</option>
+              </select>
+            </div>
+            <div class="control-col">
+              <label class="field-label" for="duel-tone">Tone</label>
+              <select id="duel-tone" class="select-input">
+                <option value="build-in-public">Build-in-Public</option>
+                <option value="witty">Witty</option>
+                <option value="technical">Technical</option>
+                <option value="storyteller">Storyteller</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="field-label" for="duel-prompt">Prompt or Build Log Snippet</label>
+          <textarea
+            id="duel-prompt"
+            class="composer-textarea compact-area"
+            rows="3"
+            placeholder="Write a punchy X opener about replacing a slow vector DB with SQLite FTS5 during a hackathon."
+          >Write a punchy X opener about replacing a slow vector DB with SQLite FTS5 during a hackathon.</textarea>
+
+          <div class="duel-actions">
+            <button id="run-duel-btn" class="btn-primary inline-btn" type="button">
+              <span class="btn-spinner hidden" id="duel-spinner"></span>
+              <span>Run Head-to-Head Duel</span>
+            </button>
+            <button id="duel-load-active-btn" class="btn-secondary" type="button">Use Active Campaign Log</button>
+          </div>
+          <div id="duel-error" class="inline-alert error hidden" role="alert"></div>
+        </div>
+
+        <div id="duel-stage" class="duel-grid">
+          <div class="panel duel-card corner-a">
+            <div class="duel-card-head">
+              <span class="corner-pill indigo mono">CORNER A</span>
+              <span id="duel-a-model" class="mono meta-pill">sarvam-105b-conversations</span>
+              <span id="duel-a-latency" class="mono meta-pill">— ms</span>
+            </div>
+            <div id="duel-a-output" class="duel-output">Run a duel or pick a past match below.</div>
+            <div class="duel-card-foot">
+              <button class="btn-secondary" id="vote-a-btn" type="button" disabled>Crown A Winner</button>
+              <button class="icon-btn" id="copy-duel-a" type="button">Copy</button>
+            </div>
+          </div>
+          <div class="panel duel-card corner-b">
+            <div class="duel-card-head">
+              <span class="corner-pill coral mono">CORNER B</span>
+              <span id="duel-b-model" class="mono meta-pill">deepseekv4.1-flash-1017</span>
+              <span id="duel-b-latency" class="mono meta-pill">— ms</span>
+            </div>
+            <div id="duel-b-output" class="duel-output">Run a duel or pick a past match below.</div>
+            <div class="duel-card-foot">
+              <button class="btn-secondary" id="vote-b-btn" type="button" disabled>Crown B Winner</button>
+              <button class="icon-btn" id="copy-duel-b" type="button">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel history-panel">
+          <div class="panel-header compact">
+            <div>
+              <p class="eyebrow">SQLITE ARCHIVE</p>
+              <h3 class="panel-sub-title">Recent Duel History</h3>
+            </div>
+          </div>
+          <div id="duel-history-list" class="duel-history-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         WORKSPACE 3: PRISM HOOK LAB & VAULT
+         ================================================================ -->
+    <section id="view-hooks" class="workspace-view" aria-label="Prism Hook Lab and Vault">
+      <div class="ws-container">
+        <div class="ws-hero-row">
+          <div>
+            <p class="eyebrow">03 · SARVAM PRISM CALIBRATED SCORER</p>
+            <h2 class="ws-title">Hook Lab &amp; Vault</h2>
+            <p class="ws-desc">Score any opening line with typed Prism probabilities (<code class="mono">noul</code>, <code class="mono">choice</code>, <code class="mono">score</code>), generate a sharper 105B rewrite, and build your personal leaderboard.</p>
+          </div>
+          <span class="model-chip prism mono">sarvam-prism</span>
+        </div>
+
+        <div class="hooks-layout">
+          <!-- Left: Live Scorer -->
+          <div class="panel hook-scorer-card">
+            <div class="panel-header compact">
+              <h3 class="panel-sub-title">Test Opening Hook</h3>
+              <span class="mono meta-pill" id="prism-active-campaign-note">Linked to vault</span>
+            </div>
+
+            <textarea
+              id="hook-input"
+              class="hook-textarea"
+              rows="4"
+              placeholder="We deleted our vector DB 4 hours before judging — search latency dropped to 1.4ms."
+            ></textarea>
+
+            <div class="hook-platform-row">
+              <div id="hook-platform-chips" class="chip-group">
+                <button class="mini-chip active" data-hook-platform="x" type="button">𝕏</button>
+                <button class="mini-chip" data-hook-platform="linkedin" type="button">LinkedIn</button>
+                <button class="mini-chip" data-hook-platform="instagram" type="button">IG</button>
+                <button class="mini-chip" data-hook-platform="devto" type="button">DEV.to</button>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button id="run-tournament-btn" class="btn-secondary" type="button" title="Auto-generate &amp; rank 4 hook angles in parallel">
+                  <span class="btn-spinner hidden" id="tournament-spinner"></span>
+                  <span>⚡ Hook Tournament</span>
+                </button>
+                <button id="score-hook-btn" class="btn-coral" type="button">
+                  <span class="btn-spinner hidden" id="score-spinner"></span>
+                  <span>Score with Prism</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="hook-error" class="inline-alert error hidden" role="alert"></div>
+
+            <div id="tournament-results" class="tournament-results hidden">
+              <div class="panel-header compact" style="margin-bottom:8px">
+                <span class="eyebrow">HOOK TOURNAMENT RANKING</span>
+                <span id="tournament-latency-pill" class="mono meta-pill">0 ms</span>
+              </div>
+              <div id="tournament-list" class="tournament-list"></div>
+            </div>
+
+            <div id="prism-results" class="prism-results hidden">
+              <div class="prism-status-row">
+                <span id="prism-model-pill" class="mono meta-pill">sarvam-prism</span>
+                <span id="prism-latency-pill" class="mono meta-pill">0 ms</span>
+              </div>
+
+              <div class="gauge-hero">
+                <div class="gauge-wrap">
+                  <svg viewBox="0 0 120 74" class="gauge-svg" aria-hidden="true">
+                    <path d="M 12 64 A 48 48 0 0 1 108 64" fill="none" stroke="var(--mist-hover)" stroke-width="10" stroke-linecap="round" />
+                    <path id="stop-scroll-arc" d="M 12 64 A 48 48 0 0 1 108 64" fill="none" stroke="var(--indigo)" stroke-width="10" stroke-linecap="round" stroke-dasharray="151" stroke-dashoffset="151" />
+                  </svg>
+                  <div class="gauge-center">
+                    <span id="stop-scroll-pct" class="gauge-val mono">0%</span>
+                    <span class="gauge-lbl">STOP-SCROLL</span>
+                  </div>
+                </div>
+                <div class="gauge-copy">
+                  <span class="eyebrow">PRISM noul PREDICTION</span>
+                  <div id="stop-scroll-verdict" class="verdict-headline">Awaiting score</div>
+                  <div class="bar-track" style="margin-top:8px">
+                    <div id="stop-scroll-bar" class="bar-fill indigo" style="width: 0%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="metric-grid-2">
+                <div class="metric-card">
+                  <div class="metric-top">
+                    <span class="metric-name">Virality Tier <span class="mono tag-type">score</span></span>
+                    <span id="virality-score-val" class="metric-value mono">0.0 / 3</span>
+                  </div>
+                  <div id="virality-bars" class="prob-list"></div>
+                </div>
+
+                <div class="metric-card">
+                  <div class="metric-top">
+                    <span class="metric-name">Best Platform <span class="mono tag-type">choice</span></span>
+                    <span id="best-platform-pill" class="platform-fit-pill mono">—</span>
+                  </div>
+                  <div id="platform-bars" class="prob-list"></div>
+                </div>
+              </div>
+
+              <div class="rewrite-card">
+                <div class="rewrite-head">
+                  <span class="eyebrow">SHARPER REWRITE · SARVAM 105B</span>
+                  <div class="rewrite-actions">
+                    <button id="copy-rewrite-btn" class="link-btn" type="button">Copy</button>
+                    <button id="apply-rewrite-btn" class="link-btn accent" type="button">Use in Tweet #1</button>
+                  </div>
+                </div>
+                <p id="rewrite-text" class="rewrite-text"></p>
+                <p id="rewrite-rationale" class="rewrite-rationale"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Leaderboard Vault -->
+          <div class="panel hook-vault-card">
+            <div class="panel-header compact">
+              <div>
+                <p class="eyebrow">HISTORICAL LEADERBOARD</p>
+                <h3 class="panel-sub-title">Scored Hook Vault</h3>
+              </div>
+              <div class="chip-group">
+                <button class="mini-chip active" data-hook-sort="score" type="button">Top Score</button>
+                <button class="mini-chip" data-hook-sort="recent" type="button">Newest</button>
+              </div>
+            </div>
+            <div id="hook-leaderboard" class="hook-leaderboard"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         WORKSPACE 4: REEL VOICEOVER & CONTENT STUDIO
+         ================================================================ -->
+    <section id="view-reel" class="workspace-view" aria-label="Reel Voiceover and Content Studio">
+      <div class="ws-container">
+        <div class="ws-hero-row">
+          <div>
+            <p class="eyebrow">04 · MAYURA + BULBUL V3 + CONTENT STUDIO</p>
+            <h2 class="ws-title">Reel Voiceover &amp; Content Studio</h2>
+            <p class="ws-desc">Translate scripts into 11 Indian languages with Mayura, synthesize Bulbul v3 voiceovers cached in SQLite via SHA-256, and inspect live Content Studio dubbing hooks.</p>
+          </div>
+          <span class="model-chip bulbul mono">bulbul:v3 · cached</span>
+        </div>
+
+        <div class="reel-layout">
+          <!-- Left: Generator & Audio Player -->
+          <div class="panel">
+            <div class="field-label-bar">
+              <label class="field-label" for="reel-script-input">Spoken Reel Script</label>
+              <button id="regen-reel-btn" class="link-btn accent" type="button">↻ Fresh Script (Token Factory)</button>
+            </div>
+            <textarea
+              id="reel-script-input"
+              class="reel-textarea"
+              rows="6"
+              placeholder="Paste or generate a 25–35 second spoken voiceover script..."
+            ></textarea>
+
+            <div class="voice-controls-grid">
+              <div class="control-col">
+                <label class="field-label" for="voice-lang-select">Target Language (11 Indic)</label>
+                <select id="voice-lang-select" class="select-input"></select>
+              </div>
+              <div class="control-col">
+                <label class="field-label" for="speaker-select">Bulbul v3 Speaker Persona</label>
+                <select id="speaker-select" class="select-input"></select>
+              </div>
+              <div class="control-col">
+                <label class="field-label" for="translate-mode-select">Mayura Style</label>
+                <select id="translate-mode-select" class="select-input">
+                  <option value="modern-colloquial">Modern Colloquial</option>
+                  <option value="code-mixed">Code-Mixed (Hinglish)</option>
+                  <option value="formal">Formal</option>
+                  <option value="classic-colloquial">Classic Colloquial</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="voice-options-row">
+              <label class="check-row">
+                <input id="translate-toggle" type="checkbox" checked />
+                <span>Translate via <strong>Mayura v1</strong> before synthesis</span>
+              </label>
+              <div class="pace-inline">
+                <label class="field-label" for="pace-slider">Pace</label>
+                <input id="pace-slider" type="range" min="0.75" max="1.35" step="0.05" value="1.05" />
+                <span id="pace-value" class="mono">1.05×</span>
+              </div>
+            </div>
+
+            <button id="voiceover-btn" class="btn-ink" type="button">
+              <span class="btn-spinner hidden" id="voice-spinner"></span>
+              <span id="voiceover-btn-text">Synthesize &amp; Cache Voiceover</span>
+            </button>
+            <div id="voice-error" class="inline-alert error hidden" role="alert"></div>
+
+            <div id="voice-output" class="voice-output hidden">
+              <div class="voice-meta-row">
+                <span id="voice-used-badge" class="mono meta-pill">bulbul:v3</span>
+                <span id="voice-cache-badge" class="mono origin-badge sample">CACHE MISS</span>
+                <span id="voice-latency-badge" class="mono meta-pill">0 ms</span>
+                <a id="voice-download-link" class="link-btn accent" download="kathacast-reel.mp3">Download ↓</a>
+              </div>
+              <audio id="voice-audio" controls class="audio-player"></audio>
+              <div id="translated-box" class="translated-box hidden">
+                <span class="eyebrow">TRANSLATED SCRIPT · <span id="trans-model-label">mayura:v1</span></span>
+                <p id="translated-script-text"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Content Studio Dubbing / Voice Cloning Drawer + Voiceover Archive -->
+          <div class="reel-side">
+            <div class="panel content-studio-card">
+              <div class="panel-header compact">
+                <div>
+                  <p class="eyebrow">CONTENT STUDIO HOOKS</p>
+                  <h3 class="panel-sub-title">Dubbing &amp; Voice Cloning</h3>
+                </div>
+                <span id="cs-status-badge" class="origin-badge sample">CHECKING</span>
+              </div>
+              <div id="content-studio-cards" class="cs-grid"></div>
+              <div class="cs-workbench">
+                <div class="cs-wb-row">
+                  <button id="cs-load-voices-btn" class="btn-secondary" type="button" style="flex:1">List Cloned Voices</button>
+                  <label class="btn-secondary" style="flex:1;text-align:center;cursor:pointer">
+                    + Clone Voice
+                    <input id="cs-clone-file" type="file" accept="audio/*" hidden />
+                  </label>
+                </div>
+                <div class="cs-wb-row" style="margin-top:8px">
+                  <select id="cs-dub-lang" class="compact-select" style="flex:1">
+                    <option value="hi-IN">Dub to Hindi</option>
+                    <option value="ta-IN">Dub to Tamil</option>
+                    <option value="te-IN">Dub to Telugu</option>
+                    <option value="bn-IN">Dub to Bengali</option>
+                    <option value="mr-IN">Dub to Marathi</option>
+                  </select>
+                  <label class="btn-secondary" style="flex:1;text-align:center;cursor:pointer">
+                    🎬 Dub Demo Video
+                    <input id="cs-dub-file" type="file" accept="video/*,audio/*" hidden />
+                  </label>
+                </div>
+                <div id="cs-wb-output" class="cs-wb-output hidden"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header compact">
+                <div>
+                  <p class="eyebrow">AUDIO ARCHIVE</p>
+                  <h3 class="panel-sub-title">Recent Voiceovers</h3>
+                </div>
+                <span id="cache-count-pill" class="mono meta-pill">0 cached</span>
+              </div>
+              <div id="voiceover-history-list" class="voiceover-history-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         WORKSPACE 5: CONTENT CALENDAR & QUEUE
+         ================================================================ -->
+    <section id="view-calendar" class="workspace-view" aria-label="Content Calendar and Queue">
+      <div class="ws-container">
+        <div class="ws-hero-row">
+          <div>
+            <p class="eyebrow">05 · 14-DAY PUBLISHING BOARD</p>
+            <h2 class="ws-title">Content Calendar &amp; Queue</h2>
+            <p class="ws-desc">Drag cards across columns or click the status badge to advance posts from Draft → Scheduled → Published. Persisted in SQLite.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button id="auto-schedule-cal-btn" class="btn-secondary" type="button" title="Auto-schedule active campaign across 4 optimal slots">⚡ Auto-Schedule Campaign</button>
+            <button id="open-add-cal-btn" class="btn-primary inline-btn" type="button">+ Schedule Post</button>
+          </div>
+        </div>
+
+        <div class="kanban-board">
+          <div class="kanban-col" data-status-col="draft">
+            <header class="kanban-head">
+              <span class="status-pill-lg draft">DRAFT</span>
+              <span id="cal-count-draft" class="mono meta-pill">0</span>
+            </header>
+            <div id="cal-col-draft" class="kanban-list"></div>
+          </div>
+          <div class="kanban-col" data-status-col="scheduled">
+            <header class="kanban-head">
+              <span class="status-pill-lg scheduled">SCHEDULED</span>
+              <span id="cal-count-scheduled" class="mono meta-pill">0</span>
+            </header>
+            <div id="cal-col-scheduled" class="kanban-list"></div>
+          </div>
+          <div class="kanban-col" data-status-col="published">
+            <header class="kanban-head">
+              <span class="status-pill-lg published">PUBLISHED</span>
+              <span id="cal-count-published" class="mono meta-pill">0</span>
+            </header>
+            <div id="cal-col-published" class="kanban-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         WORKSPACE 6: CREATOR GROWTH ANALYTICS
+         ================================================================ -->
+    <section id="view-analytics" class="workspace-view" aria-label="Creator Growth Analytics">
+      <div class="ws-container">
+        <div class="ws-hero-row">
+          <div>
+            <p class="eyebrow">06 · TELEMETRY &amp; CONSISTENCY</p>
+            <h2 class="ws-title">Creator Growth Analytics</h2>
+            <p class="ws-desc">16-week publishing heatmap, platform mix, Prism stop-scroll score trajectory, and Token Factory model breakdown—computed live from SQLite.</p>
+          </div>
+          <button id="refresh-analytics-btn" class="btn-secondary" type="button">↻ Refresh Stats</button>
+        </div>
+
+        <div id="analytics-kpi-grid" class="kpi-grid"></div>
+
+        <div class="panel heatmap-panel">
+          <div class="panel-header compact">
+            <div>
+              <p class="eyebrow">16-WEEK CADENCE</p>
+              <h3 class="panel-sub-title">Publishing &amp; Studio Activity Heatmap</h3>
+            </div>
+            <span id="active-days-label" class="mono meta-pill">0 active days</span>
+          </div>
+          <div id="heatmap-grid" class="heatmap-grid"></div>
+          <div class="heatmap-legend">
+            <span>Less</span>
+            <span class="hm-cell lv-0"></span>
+            <span class="hm-cell lv-1"></span>
+            <span class="hm-cell lv-2"></span>
+            <span class="hm-cell lv-3"></span>
+            <span class="hm-cell lv-4"></span>
+            <span>More</span>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="panel">
+            <div class="panel-header compact">
+              <div>
+                <p class="eyebrow">DISTRIBUTION</p>
+                <h3 class="panel-sub-title">Platform Mix</h3>
+              </div>
+            </div>
+            <div id="platform-chart" class="svg-chart-wrap"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header compact">
+              <div>
+                <p class="eyebrow">PRISM QUALITY</p>
+                <h3 class="panel-sub-title">Hook Stop-Scroll Trend</h3>
+              </div>
+            </div>
+            <div id="hook-trend-chart" class="svg-chart-wrap"></div>
+          </div>
+
+          <div class="panel chart-wide">
+            <div class="panel-header compact">
+              <div>
+                <p class="eyebrow">TOKEN FACTORY</p>
+                <h3 class="panel-sub-title">Model Usage Breakdown</h3>
+              </div>
+            </div>
+            <div id="model-usage-chart" class="model-usage-bars"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ⌘K Command Palette (FTS5 Search) -->
+  <div id="cmd-modal" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="modal-card cmd-card">
+      <div class="cmd-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M21 21l-4.35-4.35"></path>
+        </svg>
+        <input id="cmd-search-input" type="text" placeholder="Search campaigns, hooks, brand voices, scripts via SQLite FTS5..." autocomplete="off" />
+        <kbd class="mono">ESC</kbd>
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+
+  <!-- Brand Voices Drawer -->
+  <div id="voices-drawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="voices-drawer-title">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <p class="eyebrow">REUSABLE STYLE SYSTEMS</p>
+          <h2 id="voices-drawer-title" class="panel-title">Brand Voice Profiles</h2>
+        </div>
+        <button id="close-voices-btn" class="icon-btn" type="button">✕</button>
+      </div>
+
+      <form id="voice-profile-form" class="voice-form">
+        <input type="hidden" id="vp-id" />
+        <label class="field-label" for="vp-name">Profile Name</label>
+        <input id="vp-name" class="text-input" required placeholder="e.g. Sharp Indie Hacker" />
+        <label class="field-label" for="vp-rules">Style Rules</label>
+        <textarea id="vp-rules" class="composer-textarea compact-area" rows="2" placeholder="Short sentences. Concrete metrics. Zero fluff."></textarea>
+        <label class="field-label" for="vp-forbidden">Forbidden Words</label>
+        <input id="vp-forbidden" class="text-input" placeholder="thrilled, game-changer, synergy" />
+        <label class="field-label" for="vp-cta">CTA Style</label>
+        <input id="vp-cta" class="text-input" placeholder="Ask one sharp technical question" />
+        <label class="field-label" for="vp-example">Example Post (Rhythm Reference)</label>
+        <textarea id="vp-example" class="composer-textarea compact-area" rows="2" placeholder="Paste a favorite short post..."></textarea>
+        <div class="form-row-actions">
+          <button class="btn-primary inline-btn" type="submit">Save Profile</button>
+          <button id="vp-reset-btn" class="btn-secondary" type="button">Reset</button>
+        </div>
+      </form>
+
+      <div id="voices-drawer-list" class="drafts-drawer-list"></div>
+    </div>
+  </div>
+
+  <!-- Add Calendar Item Modal -->
+  <div id="cal-modal" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cal-modal-title">
+    <div class="modal-card">
+      <div class="drawer-head">
+        <div>
+          <p class="eyebrow">CONTENT QUEUE</p>
+          <h2 id="cal-modal-title" class="panel-title">Schedule Post</h2>
+        </div>
+        <button id="close-cal-modal-btn" class="icon-btn" type="button">✕</button>
+      </div>
+      <form id="cal-form" class="voice-form" style="margin-top:12px">
+        <label class="field-label" for="cal-title">Post Title</label>
+        <input id="cal-title" class="text-input" required placeholder="e.g. Thread: Caching TTS in SQLite" />
+        <div class="split-2">
+          <div>
+            <label class="field-label" for="cal-platform">Platform</label>
+            <select id="cal-platform" class="select-input">
+              <option value="x">X / Twitter</option>
+              <option value="linkedin">LinkedIn</option>
+              <option value="instagram">Instagram</option>
+              <option value="devto">DEV.to</option>
+              <option value="reel">Reel Voiceover</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="cal-date">Publish Date</label>
+            <input id="cal-date" class="text-input" type="date" required />
+          </div>
+        </div>
+        <div class="split-2">
+          <div>
+            <label class="field-label" for="cal-status">Status</label>
+            <select id="cal-status" class="select-input">
+              <option value="draft">Draft</option>
+              <option value="scheduled" selected>Scheduled</option>
+              <option value="published">Published</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="cal-campaign">Linked Campaign</label>
+            <select id="cal-campaign" class="select-input">
+              <option value="">None</option>
+            </select>
+          </div>
+        </div>
+        <label class="field-label" for="cal-notes">Notes</label>
+        <input id="cal-notes" class="text-input" placeholder="Timing, visual reminder, or speaker choice" />
+        <button class="btn-primary inline-btn" type="submit" style="margin-top:6px">Add to Calendar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+  <script src="/studio.js"></script>
+</body>
+</html>
