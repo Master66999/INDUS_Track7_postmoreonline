@@ -2174,6 +2174,9 @@ def export_carousel_deck(campaign_id: str) -> PlainTextResponse:
 # Static files & Root routes (support both /asset and /static/asset)
 # ---------------------------------------------------------------------------
 
+from invention import router as invention_router
+app.include_router(invention_router)
+
 if STATIC_DIR.is_dir():
     app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
